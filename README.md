@@ -2,6 +2,15 @@
 
 Go 1.25 starter using Telebot v4 with minimal wiring for config, logging, auth gate, FSM, and persistence stubs. Use it as a base to build feature bots without redoing setup.
 
+## 🧱 Tech stack
+
+- **Go 1.25** – primary language.
+- **Telebot v4** – Telegram framework.
+- **Looplab FSM** – FSM.
+- **GORM + sqlite driver** – persistence layer for chats and forward-mode settings (`gorm.io/gorm`, `gorm.io/driver/sqlite`).
+- **SQLite** – lightweight storage for bot data.
+- **cleanenv** – loads `.env` file.
+
 ## Quick Start
 0. Make the init script executable (`chmod +x ./init_template.sh`), 
    then run `./init_template.sh <module_path> [app_name]` once.
@@ -46,5 +55,33 @@ Go 1.25 starter using Telebot v4 with minimal wiring for config, logging, auth g
 - Extend handlers in `internal/handler`, business logic in `internal/feat`, and storage in `internal/repo`.
 - Use package-local tests; run `go test ./...`.
 
-## Deployment
-`deploy/deploy.sh` syncs the repo to the VPS defined in `deploy/deploy.env` and (re)builds via Docker Compose on the server.
+## 📁 Project commands
+Makefile included.
+
+### Build:
+```bash
+make build
+```
+### Run locally:
+```bash
+make run
+```
+### Tidy dependencies:
+```bash
+make tidy
+```
+
+## 🚀 VPS Deployment
+
+This guide shows how to deploy the bot on a fresh Ubuntu VPS using Docker.
+All deployment assets (compose file, helper script, Dockerfile, and env templates) live under `deploy/`.
+
+1. Create prod.env with and other constants:
+```env
+DB_FILE_NAME=/app/data/bot.db
+```
+
+2. Create `deploy/prod.env` (if you need to override the defaults above) and `deploy/deploy.env`, then run the deploy helper from the repo root:
+```
+sudo chmod +x deploy/deploy.sh && make deploy
+```
