@@ -1,0 +1,8 @@
+LLM prompt guidance placeholder.
+
+When adding LLM-driven features, document here:
+- Purpose and persona of the bot.
+- Input expectations and safety checks.
+- Output formatting rules and fallbacks.
+- How PROMPT_PATH is loaded (see deploy/prod.env default: `./data/prompt`).
+- Any model/provider-specific knobs.

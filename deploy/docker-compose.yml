@@ -1,0 +1,14 @@
+services:
+  tg-bot-go-template:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: tg-bot-go-template
+    restart: unless-stopped
+    env_file:
+      - ./prod.env
+    environment:
+      IS_DOCKERIZED: "true"
+    volumes:
+      - ../data/bot.db:/app/data
+    working_dir: /app
